@@ -52,7 +52,7 @@ It can be shown that if we place only one food bucket, one of the hamsters will 
 **Solution: `Greedy`**
 
 - Time complexity: <em>O(n)</em>
-- Space complexity: <em>O(n)</em>
+- Space complexity: <em>O(1)</em>
 
 <p>&nbsp;</p>
 
@@ -64,21 +64,28 @@ It can be shown that if we place only one food bucket, one of the hamsters will 
  * @return {number}
  */
 const minimumBuckets = function (hamsters) {
-  const isCanFeed = value => value === '.' || value === 'F';
+  const n = hamsters.length;
+  let prevFeed = null;
   let result = 0;
 
-  hamsters = hamsters.split('');
+  for (let index = 0; index < n; index++) {
+    const val = hamsters[index];
 
-  for (let index = 0; index < hamsters.length; index++) {
-    if (hamsters[index] !== 'H') continue;
-    const previous = hamsters[index - 1];
+    if (val !== 'H') continue;
+
+    const prev = hamsters[index - 1];
     const next = hamsters[index + 1];
 
-    if (!isCanFeed(previous) && !isCanFeed(next)) return -1;
-    if (previous === 'F') continue;
-    if (next === '.') hamsters[index + 1] = 'F';
+    if ((prev === 'H' || !prev) && (next === 'H' || !next)) {
+      return -1;
+    }
+
+    if (prevFeed === index - 1) continue;
+
+    prevFeed = next === '.' ? index + 1 : index - 1;
     result += 1;
   }
+
   return result;
 };
 ```
