@@ -77,30 +77,30 @@ const matchReplacement = function (s, sub, mappings) {
   const m = sub.length;
   const mappingMap = new Map();
 
-  for (const [a, b] of mappings) {
-    if (!mappingMap.has(a)) {
-      mappingMap.set(a, new Set());
+  for (const [oldChar, newChar] of mappings) {
+    if (!mappingMap.has(newChar)) {
+      mappingMap.set(newChar, new Set());
     }
 
-    mappingMap.get(a).add(b);
+    mappingMap.get(newChar).add(oldChar);
   }
 
-  const isMatchSub = start => {
+  const isMatching = start => {
     for (let index = 0; index < m; index++) {
-      const a = sub[index];
-      const b = s[start + index];
-      const charSet = mappingMap.get(a) ?? new Set();
+      const current = s[start + index];
+      const target = sub[index];
+      const candidates = mappingMap.get(current);
 
-      if (a !== b && !charSet.has(b)) return false;
+      if (current !== target && !candidates?.has(target)) {
+        return false;
+      }
     }
 
     return true;
   };
 
   for (let index = 0; index <= n - m; index++) {
-    if (isMatchSub(index)) {
-      return true;
-    }
+    if (isMatching(index)) return true;
   }
 
   return false;
