@@ -80,30 +80,35 @@ The total number of plots is 7 + 6 = 13.
  * @return {number}
  */
 const countPyramids = function (grid) {
-  const m = grid.length;
-  const n = grid[0].length;
+  const reversedGrid = grid.map(row => row.toReversed()).toReversed();
 
-  const getPyramidCount = (inverse = false) => {
-    const land = inverse ? grid.toReversed().map(row => row.toReversed()) : grid;
-    const dp = land.map(row => [...row]);
-    let result = 0;
+  return getPyramidsCount(grid) + getPyramidsCount(reversedGrid);
+};
 
-    for (let row = m - 2; row >= 0; row--) {
-      for (let col = 1; col + 1 < n; col++) {
-        if (dp[row][col] !== 1) continue;
+function getPyramidsCount(land) {
+  const m = land.length;
+  const n = land[0].length;
+  let dp = new Array(n).fill(0);
+  let result = 0;
 
-        const leftLower = dp[row + 1][col - 1];
-        const lower = dp[row + 1][col];
-        const rightLower = dp[row + 1][col + 1];
+  for (let row = 0; row < m; row++) {
+    const nextDp = new Array(n).fill(0);
 
-        dp[row][col] = Math.min(leftLower, lower, rightLower) + 1;
-        result += dp[row][col] - 1;
-      }
+    for (let col = 0; col < n; col++) {
+      if (!land[row][col]) continue;
+
+      const prevLeft = dp[col - 1] ?? 0;
+      const prevCenter = dp[col];
+      const prevRight = dp[col + 1] ?? 0;
+      const minPrev = Math.min(prevLeft, prevCenter, prevRight);
+
+      nextDp[col] = minPrev + 1;
+      result += minPrev;
     }
 
-    return result;
-  };
+    dp = nextDp;
+  }
 
-  return getPyramidCount() + getPyramidCount(true);
-};
+  return result;
+}
 ```
