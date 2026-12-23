@@ -67,17 +67,17 @@ The total sum is 4 + 6 + 6 + 4 = 20.
  */
 const appealSum = function (s) {
   const n = s.length;
-  const BASE_CODE = 'a'.charCodeAt(0);
-  const lastSeen = Array.from({ length: 26 }, () => -1);
+  const lastSeenMap = new Map();
   let dp = 0;
   let result = 0;
 
   for (let index = 0; index < n; index++) {
-    const code = s[index].charCodeAt(0) - BASE_CODE;
+    const char = s[index];
+    const prev = lastSeenMap.get(char) ?? -1;
 
-    dp += index - lastSeen[code];
+    dp += index - prev;
     result += dp;
-    lastSeen[code] = index;
+    lastSeenMap.set(char, index);
   }
 
   return result;
