@@ -47,14 +47,14 @@
 ### **JavaScript**
 
 ```js
-/**
  * @param {number[][]} edges
  * @return {number}
  */
 const findCenter = function (edges) {
-  const [[a, b], [c, d]] = edges;
+  const [u, v] = edges[0];
 
-  if (a === c || a === d) return a;
-  return b;
+  if (edges[1].includes(u)) return u;
+
+  return v;
 };
 ```
